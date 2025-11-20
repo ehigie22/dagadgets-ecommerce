@@ -1,0 +1,37 @@
+import React, { useContext, useEffect, useState } from 'react'
+import { ShopContext } from '../context/ShopContext'
+import Title from './Title'
+import ProductItem from './ProductItem'
+
+const LatestCollection = () => {
+    const { products } = useContext(ShopContext)
+    const [latestProducts, setLatestProducts] = useState([])
+
+    useEffect(() => {
+        setLatestProducts(products.slice(0,10))
+    }, [])
+
+  return (
+    <div className='latest-collection-section'>
+        <div className='collection-inner'>
+            <Title text1={'LATEST'} text2={'GADGETS'} />
+            <p className='collection-second-inner'>
+                A new wave of innovation just dropped ⚡
+                Browse the latest, trending gadgets and discover upgrades 
+                that take convenience to the next level 🔥📱</p>
+        </div>
+
+        {/* Rendering Products */}
+        <div className='products-render'>
+            {
+                latestProducts.map((item, index) => (
+                    <ProductItem key={index} id={item._id} image={item.image} name={item.name} price={item.price}/>
+                ))
+            }
+        </div>
+      
+    </div>
+  )
+}
+
+export default LatestCollection
